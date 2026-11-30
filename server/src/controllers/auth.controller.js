@@ -42,7 +42,8 @@ async function register(req, res) {
 
     const token = jwt.sign({
         id: createUser._id,
-        username: createUser.username
+        username: createUser.username,
+        role: createUser.role
     },
         process.env.JWT_SECRET,
         { expiresIn: expiryDate }
@@ -83,7 +84,8 @@ async function login(req, res) {
     }
     const token = jwt.sign({
         id: userExist._id,
-        username: userExist.username
+        username: userExist.username,
+        role: userExist.role
     },
         process.env.JWT_SECRET,
         { expiresIn: expiryDate }
