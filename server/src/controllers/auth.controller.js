@@ -96,37 +96,37 @@ async function login(req, res) {
     })
 }
 
-// async function GetMe(req, res) {
-//     const userId = req.user?.id
+async function GetMe(req, res) {
+    try {
+        const userId = req.user?.id || req.user?._id || req.user
 
-//     try {
-//         if (!userId) {
-//             return res.status(401).json({
-//                 message: "Unauthorized"
-//             })
-//         }
+        if (!userId) {
+            return res.status(401).json({
+                message: "Unauthorized"
+            })
+        }
 
-//         const existUser = await userModel.findById(userId).select('-password');
-//         if(!existUser) {
-//             return res.status(404).json({
-//                 message: "user not found"
-//             })
-//         }
+        const existUser = await userModel.findById(userId).select('-password');
+        if(!existUser) {
+            return res.status(404).json({
+                message: "user not found"
+            })
+        }
 
-//         res.status(200).json({
-//             message: "this is your username",
-//             existUser
-//         })
-//     } catch (err) {
-//         console.error("GetMe error : ", err)
-//         return res.status(500).json({
-//             message: "internal server error"
-//         })
-//     }
-// }
+        return res.status(200).json({
+            message: "this is your username",
+            user: [existUser.username, existUser.email, existUser.profile]
+        })
+    } catch (err) {
+        console.error("GetMe error : ", err)
+        return res.status(500).json({
+            message: "internal server error"
+        })
+    }
+}
 
 module.exports = {
     register,
     login,
-    // GetMe
+    GetMe
 }
